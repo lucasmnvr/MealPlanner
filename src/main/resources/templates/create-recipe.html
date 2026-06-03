@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Feed - Meal Planner</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; }
+        .sidebar { width: 250px; background-color: #343a40; color: white; height: 100vh; padding: 1rem; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .sidebar a:hover { background-color: #495057; }
+        .content { padding: 2rem; flex-grow: 1; }
+        .logout-btn { background-color: #dc3545; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="content">
+    <h1>Create New Recipe</h1>
+    <form th:action="@{/recipes/new}" th:object="${recipe}" method="post" style="max-width: 500px;">
+        <div style="margin-bottom: 10px;">
+            <label>Title:</label>
+            <input type="text" th:field="*{title}" required style="width: 100%; padding: 8px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Description / Instructions:</label>
+            <textarea th:field="*{description}" rows="4" style="width: 100%; padding: 8px;"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <div>
+                <label>Calories:</label>
+                <input type="number" th:field="*{calories}" style="width: 100%; padding: 8px;">
+            </div>
+            <div>
+                <label>Protein (g):</label>
+                <input type="number" th:field="*{protein}" style="width: 100%; padding: 8px;">
+            </div>
+            <div>
+                <label>Carbs (g):</label>
+                <input type="number" th:field="*{carbs}" style="width: 100%; padding: 8px;">
+            </div>
+            <div>
+                <label>Fats (g):</label>
+                <input type="number" th:field="*{fats}" style="width: 100%; padding: 8px;">
+            </div>
+        </div>
+        <div style="margin-bottom: 20px;">
+            <label>
+                <input type="checkbox" th:field="*{public}"> Make this recipe public
+            </label>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Image URL:</label>
+            <input type="text" th:field="*{imageUrl}" placeholder="https://ro.wikipedia.org/wiki/Fi%C8%99ier:Question_mark_%28black%29.svg" style="width: 100%; padding: 8px;">
+        </div>
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; cursor: pointer;">Save Recipe</button>
+        <a th:href="@{/recipes}" style="margin-left: 10px; text-decoration: none; color: #dc3545;">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

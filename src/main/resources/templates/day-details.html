@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Day Details - Meal Planner</title>
+</head>
+<body style="display: flex; margin: 0; font-family: Arial;">
+<div class="content" style="padding: 2rem; flex-grow: 1;">
+    <h2>Details for <span th:text="${selectedDate}"></span></h2>
+    <a th:href="@{/calendar}" style="color: blue; text-decoration: none;">&larr; Back to Calendar</a>
+
+    <div style="background: #f8f9fa; padding: 15px; margin: 20px 0; border-radius: 5px; border: 1px solid #ddd;">
+        <h3>Daily Totals</h3>
+        <p><strong>Calories:</strong> <span th:text="${dailyLog.getTotalCalories()}">0</span> kcal</p>
+        <p><strong>Macros:</strong>
+            Protein: <span th:text="${dailyLog.getTotalProtein()}">0</span>g |
+            Carbs: <span th:text="${dailyLog.getTotalCarbs()}">0</span>g |
+            Fats: <span th:text="${dailyLog.getTotalFats()}">0</span>g
+        </p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <h3>Add Recipe to this Day</h3>
+        <form th:action="@{/calendar/{date}/addRecipe(date=${selectedDate})}" method="post" style="display: flex; gap: 10px;">
+            <select name="recipeId" style="padding: 10px; font-size: 16px;" required>
+                <option value="" disabled selected>Select a recipe...</option>
+                <option th:each="recipe : ${availableRecipes}"
+                        th:value="${recipe.id}"
+                        th:text="${recipe.title} + ' (' + ${recipe.calories} + ' kcal)'"></option>
+            </select>
+            <button type="submit" style="padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px;">Add</button>
+        </form>
+    </div>
+
+    <h3>Consumed Recipes</h3>
+    <ul>
+        <li th:each="recipe : ${dailyLog.consumedRecipes}">
+            <strong th:text="${recipe.title}"></strong> - <span th:text="${recipe.calories}"></span> kcal
+        </li>
+        <li th:if="${#lists.isEmpty(dailyLog.consumedRecipes)}">No recipes logged for this day yet.</li>
+    </ul>
+
+</div>
+</body>
+</html>

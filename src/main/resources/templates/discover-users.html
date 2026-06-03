@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Discover Users</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; }
+        .sidebar { width: 250px; background-color: #343a40; color: white; height: 100vh; padding: 1rem; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .sidebar a:hover { background-color: #495057; }
+        .content { padding: 2rem; flex-grow: 1; background-color: #f8f9fa; }
+        .user-card { background: white; padding: 15px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; max-width: 400px; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>Meal Planner</h2>
+    <a th:href="@{/}">Feed</a>
+    <a th:href="@{/objective}">Nutritional Objective</a>
+    <a th:href="@{/recipes}">My Recipes</a>
+    <a th:href="@{/calendar}">Calendar</a>
+    <a th:href="@{/profile}">My Profile</a>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" style="width: 100%; padding: 10px; margin-top: 20px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
+    </form>
+</div>
+
+<div class="content">
+    <h1>Discover People</h1>
+    <p>Find new creators to follow and get inspired!</p>
+
+    <div th:each="u : ${users}" class="user-card">
+        <span style="font-weight: bold; font-size: 1.2rem;" th:text="${u.username}">Username</span>
+        <a th:href="@{/profile/{username}(username=${u.username})}" style="background: #007bff; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px;">View Profile</a>
+    </div>
+
+    <p th:if="${#lists.isEmpty(users)}">No other users found in the system yet.</p>
+</div>
+</body>
+</html>

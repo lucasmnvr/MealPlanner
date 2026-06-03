@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Feed - Meal Planner</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; }
+        .sidebar { width: 250px; background-color: #343a40; color: white; height: 100vh; padding: 1rem; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .sidebar a:hover { background-color: #495057; }
+        .content { padding: 2rem; flex-grow: 1; }
+        .logout-btn { background-color: #dc3545; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="content">
+    <h1>My Nutritional Objective</h1>
+    <p th:if="${param.success}" style="color: green;">Objectives updated successfully!</p>
+    <form th:action="@{/objective}" th:object="${objective}" method="post" style="max-width: 400px;">
+        <div style="margin-bottom: 10px;">
+            <label>Daily Calories:</label>
+            <input type="number" th:field="*{calories}" required style="width: 100%; padding: 8px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Protein (g):</label>
+            <input type="number" th:field="*{protein}" required style="width: 100%; padding: 8px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Carbs (g):</label>
+            <input type="number" th:field="*{carbs}" required style="width: 100%; padding: 8px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Fats (g):</label>
+            <input type="number" th:field="*{fats}" required style="width: 100%; padding: 8px;">
+        </div>
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; cursor: pointer;">Save Target</button>
+    </form>
+</div>
+</body>
+</html>

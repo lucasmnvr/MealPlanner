@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Feed - Meal Planner</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; }
+        .sidebar { width: 250px; background-color: #343a40; color: white; height: 100vh; padding: 1rem; }
+        .sidebar a { display: block; color: white; text-decoration: none; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .sidebar a:hover { background-color: #495057; }
+        .content { padding: 2rem; flex-grow: 1; }
+        .logout-btn { background-color: #dc3545; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="content">
+    <h1>My Recipes</h1>
+    <a th:href="@{/recipes/new}" style="display: inline-block; padding: 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">+ Create New Recipe</a>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <div th:each="recipe : ${recipes}" style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 250px; background: white;">
+            <h3 th:text="${recipe.title}" style="margin-top: 0;">Recipe Title</h3>
+            <p><strong>Calories:</strong> <span th:text="${recipe.calories}">0</span> kcal</p>
+            <p><strong>Macros:</strong> P: <span th:text="${recipe.protein}">0</span>g | C: <span th:text="${recipe.carbs}">0</span>g | F: <span th:text="${recipe.fats}">0</span>g</p>
+            <p style="font-size: 0.9em; color: #555;" th:text="${recipe.description}">Description...</p>
+            <span th:if="${recipe.public}" style="color: blue; font-size: 0.8em;">[Public]</span>
+            <span th:unless="${recipe.public}" style="color: gray; font-size: 0.8em;">[Private]</span>
+        </div>
+        <p th:if="${#lists.isEmpty(recipes)}">You don't have any recipes yet.</p>
+    </div>
+</div>
+</body>
+</html>

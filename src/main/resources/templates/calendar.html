@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+</head>
+<body style="display: flex; margin: 0; font-family: Arial;">
+<div class="content" style="padding: 2rem; flex-grow: 1;">
+    <h1>Select a Day</h1>
+    <form onsubmit="goToDate(event)" style="display: flex; gap: 10px;">
+        <input type="date" id="datePicker" required style="padding: 10px; font-size: 16px;">
+        <button type="submit" style="padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px;">View Day</button>
+    </form>
+    <script>
+        function goToDate(event)
+        {
+            event.preventDefault();
+            var selectedDate = document.getElementById('datePicker').value;
+            window.location.href = '/calendar/' + selectedDate;
+        }
+    </script>
+</div>
+</body>
+</html>
